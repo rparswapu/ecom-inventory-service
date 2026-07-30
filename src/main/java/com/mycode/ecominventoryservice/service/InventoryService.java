@@ -1,6 +1,7 @@
 package com.mycode.ecominventoryservice.service;
 
 import com.mycode.ecominventoryservice.entity.Inventory;
+import com.mycode.ecominventoryservice.exception.InventoryNotFoundException;
 import com.mycode.ecominventoryservice.repository.InventoryRepository;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +18,7 @@ public class InventoryService {
 
     public Inventory getInventoryById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Inventory not found"));
+                .orElseThrow(() -> new InventoryNotFoundException("Inventory not found with Id: "+id));
     }
 
     public Inventory updateQuantity(String productName, Integer quantity) {

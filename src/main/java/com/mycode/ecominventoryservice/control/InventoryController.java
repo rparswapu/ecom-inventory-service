@@ -1,9 +1,15 @@
 package com.mycode.ecominventoryservice.control;
 
 import com.mycode.ecominventoryservice.entity.Inventory;
+import com.mycode.ecominventoryservice.exception.ErrorResponse;
+import com.mycode.ecominventoryservice.exception.InventoryNotFoundException;
 import com.mycode.ecominventoryservice.service.InventoryService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -17,9 +23,10 @@ public class InventoryController {
     }
 
     @GetMapping("/{id}")
-    public Inventory getInventory(@PathVariable Long id) throws Exception{
-        throw new Exception("Inventory Service is Down");
-        //return service.getInventoryById(id);
+    public ResponseEntity<?> getInventory(@PathVariable Long id) throws Exception{
+        //throw new Exception("Inventory Service is Down"); -> it is written to test retry mechanism
+            Inventory inventory = service.getInventoryById(id);
+            return ResponseEntity.ok(inventory);
     }
 
     @PutMapping("/quantity/{productName}")
@@ -32,4 +39,14 @@ public class InventoryController {
     public String saveInventories(@RequestBody List<Inventory> inventories) {
         return service.saveInventories(inventories);
     }
+
+/*
+    // Exception handler for this particular controller class, , but it will catch only  InventoryNotFoundException
+    @ExceptionHandler(InventoryNotFoundException.class)
+    public ResponseEntity<?> handleInventoryNotFoundException(InventoryNotFoundException ex){
+        ErrorResponse errorResponse = new ErrorResponse(LocalDateTime.now(), ex.getMessage(), "Product Not Found");
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+
+    }*/
+
 }
