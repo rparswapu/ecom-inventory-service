@@ -29,10 +29,10 @@ public class InventoryController {
             return ResponseEntity.ok(inventory);
     }
 
-    @PutMapping("/quantity/{productName}")
-    public Inventory updateQuantity(@PathVariable String productName,
+    @PutMapping("/quantity/{id}")
+    public Inventory updateQuantity(@PathVariable Long id,
                                     @RequestParam Integer quantity) {
-        return service.updateQuantity(productName, quantity);
+        return service.updateQuantity(id, quantity);
     }
 
     @PostMapping("/bulk")

@@ -21,9 +21,9 @@ public class InventoryService {
                 .orElseThrow(() -> new InventoryNotFoundException("Inventory not found with Id: "+id));
     }
 
-    public Inventory updateQuantity(String productName, Integer quantity) {
+    public Inventory updateQuantity(long id, Integer quantity) {
 
-        Inventory inventory = repository.findByProductName(productName)
+        Inventory inventory = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
 
         inventory.setQuantity(quantity);
